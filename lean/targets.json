@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b4336df9cac858f683d025c551cf55a268aeb4f1726ecc3bfba83944281d9b1a",
-      "source": {
-        "revision": "ee24b472c4751c9f4de3f563cf8144012f884830",
-        "path": "README.md",
-        "sha256": "4ce54f3462dced070dff854b23be7abee70f01e4dcd06f88a36ddedc80be177f",
-        "authors": [
-          "Alper Ferudun"
-        ],
-        "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines four to seven, imbalance divisor, parity and obstruction.",
-        "prior_credit": "Alper Ferudun gave the argument by counting cells of each orientation."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nIn any such tiling, choose any piece. Let $u,d$ count its upward and downward cells and put $e=|u-d|$. Then\n$$e\\mid n,\\qquad e\\equiv n\\pmod 2,\\qquad n/e\\equiv n\\pmod 2.$$\nIn particular, no tiling exists for $n\\equiv2\\pmod 4$.",
@@ -35,7 +23,43 @@
           "title": "正三角形全等拼块中两种朝向的格数差",
           "value": "只看一块内部两种朝向的格数差，就能排除整整一类边长。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The side is positive. The parity conditions apply to the absolute difference even when downward cells predominate.",
+        "correspondence": {
+          "conclusion": "The two residues identify upward and downward cells. Integer subtraction followed by natural absolute value keeps both possible signs. Divisibility by zero would contradict the positive side length. The two parity tests concern the imbalance and the exact quotient. The final inequality excludes the stated residue.",
+          "correspondence": "The three coordinates are the barycentric coordinates of a cell centre in the large triangle multiplied by three times its side length. Positive triples with common residue one or two encode the two cell orientations. Neighbouring centres differ by a permutation of a vector with components one, one and negative two, or its negative. This is precisely squared length six in these coordinates. Every nonempty proper subset of a piece must have an adjacent cell across the cut. A common sign and one permutation yield the twelve linear grid symmetries. The added triple is divisible by three coordinatewise. Since the nonempty image also has coordinate sum three times the side, this permits exactly the translations of the lattice in its affine plane. Finite sets of pieces omit labels, and the two final conditions require coverage and disjointness. The two residues identify upward and downward cells. Integer subtraction followed by natural absolute value keeps both possible signs. Divisibility by zero would contradict the positive side length. The two parity tests concern the imbalance and the exact quotient. The final inequality excludes the stated residue.",
+          "definitions": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+          "hypotheses": "Every positive side, every tiling and every one of its pieces.",
+          "reviewer": "site-review-eS-KuRQNeVs-wJPAKjVtym92t3ptw8trj5V9REQ3tPA",
+          "scope": "The side is positive. The parity conditions apply to the absolute difference even when downward cells predominate.",
+          "source_statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nIn any such tiling, choose any piece. Let $u,d$ count its upward and downward cells and put $e=|u-d|$. Then\n$$e\\mid n,\\qquad e\\equiv n\\pmod 2,\\qquad n/e\\equiv n\\pmod 2.$$\nIn particular, no tiling exists for $n\\equiv2\\pmod 4$."
+        },
+        "dependencies": "Finite sets of cells, permutations of three coordinates, integer arithmetic and symmetries of the triangular grid.",
+        "domains": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+        "evidence": {
+          "audit_sha256": "8c7fd8ee9d28ddbc1ca8a5d8242409a061081ab62e8a74af351a5d340d36a5e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26a009c3861cd0e554bde6136c481d8763c0ad73dbf25bfff56ce4f13d1b257f"
+        },
+        "nonvacuity": "The single cell gives a tiling at side one.",
+        "preparer": "site-publication-ee24b472c4751c9f4de3f563cf8144012f884830",
+        "reviewer": "site-review-eS-KuRQNeVs-wJPAKjVtym92t3ptw8trj5V9REQ3tPA",
+        "source_sha256": "4ce54f3462dced070dff854b23be7abee70f01e4dcd06f88a36ddedc80be177f",
+        "target_digest": "b4336df9cac858f683d025c551cf55a268aeb4f1726ecc3bfba83944281d9b1a"
+      },
+      "source": {
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines four to seven, imbalance divisor, parity and obstruction.",
+        "path": "README.md",
+        "prior_credit": "Alper Ferudun gave the argument by counting cells of each orientation.",
+        "revision": "ee24b472c4751c9f4de3f563cf8144012f884830",
+        "sha256": "4ce54f3462dced070dff854b23be7abee70f01e4dcd06f88a36ddedc80be177f"
+      },
+      "state": "ready",
+      "target_digest": "b4336df9cac858f683d025c551cf55a268aeb4f1726ecc3bfba83944281d9b1a"
     }
   }
 }
