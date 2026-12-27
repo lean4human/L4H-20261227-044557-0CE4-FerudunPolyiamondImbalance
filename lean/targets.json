@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-044557-0CE4-FerudunPolyiamondImbalance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "b4336df9cac858f683d025c551cf55a268aeb4f1726ecc3bfba83944281d9b1a",
+      "source": {
+        "revision": "ee24b472c4751c9f4de3f563cf8144012f884830",
+        "path": "README.md",
+        "sha256": "4ce54f3462dced070dff854b23be7abee70f01e4dcd06f88a36ddedc80be177f",
+        "authors": [
+          "Alper Ferudun"
+        ],
+        "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines four to seven, imbalance divisor, parity and obstruction.",
+        "prior_credit": "Alper Ferudun gave the argument by counting cells of each orientation."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nIn any such tiling, choose any piece. Let $u,d$ count its upward and downward cells and put $e=|u-d|$. Then\n$$e\\mid n,\\qquad e\\equiv n\\pmod 2,\\qquad n/e\\equiv n\\pmod 2.$$\nIn particular, no tiling exists for $n\\equiv2\\pmod 4$.",
+          "title": "Cell imbalance in triangular tilings by congruent polyiamonds",
+          "value": "The difference within one piece rules out an entire residue class of side lengths."
+        },
+        "zh": {
+          "statement": "在单位三角格中，对整数 $n\\ge1$ 取边长为 $n$ 的正三角形。把它的 $n^2$ 个单位三角形分成 $n$ 块不编号的拼块，每块含 $n$ 格，块内任意两格能沿共用整条边的格子相连。任意一块都能通过保持整个三角格的平移、旋转、反射或其复合移到另一块上。\n\n在任意这样的铺法中，任选一块，记其中向上和向下的单位三角形数分别为 $u,d$，令 $e=|u-d|$。则\n$$e\\mid n,\\qquad e\\equiv n\\pmod 2,\\qquad n/e\\equiv n\\pmod 2.$$\n特别地，若 $n\\equiv2\\pmod 4$，则不存在这样的铺法。",
+          "title": "正三角形全等拼块中两种朝向的格数差",
+          "value": "只看一块内部两种朝向的格数差，就能排除整整一类边长。"
+        }
+      }
+    }
+  }
 }
