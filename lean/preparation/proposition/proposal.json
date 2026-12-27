@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "equilateral triangle of side n",
+      "id": "board",
+      "lean_fragment": "x 0 + x 1 + x 2 = 3 * (n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "polyiamonds",
+      "id": "connected",
+      "lean_fragment": "s.card = n ∧ ferudunConnected s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rotation, reflection and translation of the grid",
+      "id": "congruent",
+      "lean_fragment": "s.image (fun x i => e * x (σ i) + 3 * b i) = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n congruent polyiamonds",
+      "id": "count",
+      "lean_fragment": "u.card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tile an equilateral triangle",
+      "id": "cover",
+      "lean_fragment": "ferudunCell n x ↔ ∃ s ∈ u, x ∈ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tile an equilateral triangle",
+      "id": "disjoint",
+      "lean_fragment": "∀ x ∈ s, x ∈ t → s = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "e = |u-d|",
+      "id": "imbalance",
+      "lean_fragment": "let e := ferudunImbalance s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "e and n/e both have the same parity as n",
+      "id": "parity",
+      "lean_fragment": "e ∣ n ∧ e % 2 = n % 2 ∧ (n / e) % 2 = n % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) = 0 for n == 2 (mod 4)",
+      "id": "residue",
+      "lean_fragment": "n % 4 ≠ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ee24b472c4751c9f4de3f563cf8144012f884830",
+  "reading": {
+    "en": {
+      "contribution": "The difference within one piece rules out an entire residue class of side lengths.",
+      "credit": "Alper Ferudun gave the argument by counting cells of each orientation.",
+      "motivation": "A triangular board contains more upward cells than downward ones. Can identical pieces reproduce this excess?",
+      "statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nIn any such tiling, choose any piece. Let $u,d$ count its upward and downward cells and put $e=|u-d|$. Then\n$$e\\mid n,\\qquad e\\equiv n\\pmod 2,\\qquad n/e\\equiv n\\pmod 2.$$\nIn particular, no tiling exists for $n\\equiv2\\pmod 4$.",
+      "title": "Cell imbalance in triangular tilings by congruent polyiamonds"
+    },
+    "zh": {
+      "contribution": "只看一块内部两种朝向的格数差，就能排除整整一类边长。",
+      "credit": "Alper Ferudun 给出了分别数两类朝向的格子的方法。",
+      "motivation": "三角形内向上的格子比向下的多。把全等的拼块放在一起，能否恰好产生这个差额？",
+      "statement": "在单位三角格中，对整数 $n\\ge1$ 取边长为 $n$ 的正三角形。把它的 $n^2$ 个单位三角形分成 $n$ 块不编号的拼块，每块含 $n$ 格，块内任意两格能沿共用整条边的格子相连。任意一块都能通过保持整个三角格的平移、旋转、反射或其复合移到另一块上。\n\n在任意这样的铺法中，任选一块，记其中向上和向下的单位三角形数分别为 $u,d$，令 $e=|u-d|$。则\n$$e\\mid n,\\qquad e\\equiv n\\pmod 2,\\qquad n/e\\equiv n\\pmod 2.$$\n特别地，若 $n\\equiv2\\pmod 4$，则不存在这样的铺法。",
+      "title": "正三角形全等拼块中两种朝向的格数差"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-044557-0CE4-FerudunPolyiamondImbalance",
+  "review_scope": {
+    "boundary_cases": "The side is positive. The parity conditions apply to the absolute difference even when downward cells predominate.",
+    "correspondence": {
+      "conclusion": "The two residues identify upward and downward cells. Integer subtraction followed by natural absolute value keeps both possible signs. Divisibility by zero would contradict the positive side length. The two parity tests concern the imbalance and the exact quotient. The final inequality excludes the stated residue.",
+      "correspondence": "The three coordinates are the barycentric coordinates of a cell centre in the large triangle multiplied by three times its side length. Positive triples with common residue one or two encode the two cell orientations. Neighbouring centres differ by a permutation of a vector with components one, one and negative two, or its negative. This is precisely squared length six in these coordinates. Every nonempty proper subset of a piece must have an adjacent cell across the cut. A common sign and one permutation yield the twelve linear grid symmetries. The added triple is divisible by three coordinatewise. Since the nonempty image also has coordinate sum three times the side, this permits exactly the translations of the lattice in its affine plane. Finite sets of pieces omit labels, and the two final conditions require coverage and disjointness. The two residues identify upward and downward cells. Integer subtraction followed by natural absolute value keeps both possible signs. Divisibility by zero would contradict the positive side length. The two parity tests concern the imbalance and the exact quotient. The final inequality excludes the stated residue.",
+      "definitions": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+      "hypotheses": "Every positive side, every tiling and every one of its pieces.",
+      "reviewer": "site-review-eS-KuRQNeVs-wJPAKjVtym92t3ptw8trj5V9REQ3tPA",
+      "scope": "The side is positive. The parity conditions apply to the absolute difference even when downward cells predominate.",
+      "source_statement": "For an integer $n\\ge1$, take the equilateral triangle of side $n$ on the unit triangular grid. Partition its $n^2$ unit triangles into $n$ unlabelled pieces of $n$ cells each. The cells of each piece must be connected by paths across full edges. Any piece must be movable onto any other by a symmetry of the infinite triangular grid, allowing translations, rotations and reflections.\n\nIn any such tiling, choose any piece. Let $u,d$ count its upward and downward cells and put $e=|u-d|$. Then\n$$e\\mid n,\\qquad e\\equiv n\\pmod 2,\\qquad n/e\\equiv n\\pmod 2.$$\nIn particular, no tiling exists for $n\\equiv2\\pmod 4$."
+    },
+    "dependencies": "Finite sets of cells, permutations of three coordinates, integer arithmetic and symmetries of the triangular grid.",
+    "domains": "Positive integer sides in the triangular grid. A tiling partitions all unit cells into as many unlabelled congruent edge-connected pieces as the side length. Reflections are allowed.",
+    "nonvacuity": "The single cell gives a tiling at side one.",
+    "preparer": "site-publication-ee24b472c4751c9f4de3f563cf8144012f884830",
+    "reviewer": "site-review-eS-KuRQNeVs-wJPAKjVtym92t3ptw8trj5V9REQ3tPA",
+    "source_sha256": "4ce54f3462dced070dff854b23be7abee70f01e4dcd06f88a36ddedc80be177f",
+    "target_digest": "b4336df9cac858f683d025c551cf55a268aeb4f1726ecc3bfba83944281d9b1a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alper Ferudun"
+    ],
+    "locator": "Alper Ferudun, OEIS A397706, revision fifty-five, lines four to seven, imbalance divisor, parity and obstruction.",
+    "path": "README.md",
+    "prior_credit": "Alper Ferudun gave the argument by counting cells of each orientation.",
+    "revision": "ee24b472c4751c9f4de3f563cf8144012f884830",
+    "sha256": "4ce54f3462dced070dff854b23be7abee70f01e4dcd06f88a36ddedc80be177f"
+  },
+  "source_digest": "4ce54f3462dced070dff854b23be7abee70f01e4dcd06f88a36ddedc80be177f",
+  "sources": {
+    "README.md": {
+      "sha256": "4ce54f3462dced070dff854b23be7abee70f01e4dcd06f88a36ddedc80be177f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Image\nimport Mathlib.Data.Fintype.Pi\n\ndef ferudunCell (n : ℕ) (x : Fin 3 → ℤ) : Prop :=\n  x 0 + x 1 + x 2 = 3 * (n : ℤ) ∧\n  (∃ r : ℤ, (r = 1 ∨ r = 2) ∧ ∀ i, 0 < x i ∧ x i % 3 = r)\n\ndef ferudunAdjacent (x y : Fin 3 → ℤ) : Prop :=\n  (x 0 - y 0)^2 + (x 1 - y 1)^2 + (x 2 - y 2)^2 = 6\n\ndef ferudunConnected (s : Finset (Fin 3 → ℤ)) : Prop :=\n  s.Nonempty ∧ ∀ t : Finset (Fin 3 → ℤ), t ⊆ s → t.Nonempty → t ≠ s →\n    ∃ x ∈ t, ∃ y ∈ s, y ∉ t ∧ ferudunAdjacent x y\n\ndef ferudunCongruent (s t : Finset (Fin 3 → ℤ)) : Prop :=\n  ∃ (σ : Equiv.Perm (Fin 3)) (e : ℤ) (b : Fin 3 → ℤ),\n    (e = 1 ∨ e = -1) ∧\n    s.image (fun x i => e * x (σ i) + 3 * b i) = t\n\ndef ferudunTiling (n : ℕ) (u : Finset (Finset (Fin 3 → ℤ))) : Prop :=\n  u.card = n ∧\n  (∀ s ∈ u, s.card = n ∧ ferudunConnected s) ∧\n  (∀ s ∈ u, ∀ t ∈ u, ferudunCongruent s t) ∧\n  (∀ x, ferudunCell n x ↔ ∃ s ∈ u, x ∈ s) ∧\n  (∀ s ∈ u, ∀ t ∈ u, ∀ x ∈ s, x ∈ t → s = t)\n\ndef ferudunImbalance (s : Finset (Fin 3 → ℤ)) : ℕ :=\n  (↑(s.filter (fun x => x 0 % 3 = 1)).card -\n    ↑(s.filter (fun x => x 0 % 3 = 2)).card : ℤ).natAbs\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ u, ferudunTiling n u →\n    (∀ s ∈ u, let e := ferudunImbalance s\n              e ∣ n ∧ e % 2 = n % 2 ∧ (n / e) % 2 = n % 2) ∧ n % 4 ≠ 2\n",
+    "state": "preparing",
+    "target_digest": "b4336df9cac858f683d025c551cf55a268aeb4f1726ecc3bfba83944281d9b1a"
+  },
+  "target_id": "proposition"
+}
